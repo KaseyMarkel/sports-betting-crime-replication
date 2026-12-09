@@ -1,0 +1,5 @@
+The variable 'quarter_since_launch::-Inf:is_ever_treated' has been removed
+because of collinearity (see $collin.var).
+The variable 'quarter_since_launch::-Inf:is_ever_treated' has been removed
+because of collinearity (see $collin.var).
+exports written

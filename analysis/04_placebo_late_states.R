@@ -13,6 +13,7 @@ for (fake in c(10, 13)) {
   for (y in c("cr_property_crime","cr_auto_theft","cr_larceny","cr_burglary")) {
     ct <- coeftable(feols(as.formula(paste(y,"~ptreat|agency_id+running_quarter")), p, cluster=~state_id))["ptreat",]
     cat(sprintf("  %-18s %7.1f (SE %5.1f, p=%.3f)\n", y, ct[1], ct[2], ct[4]))
+    plc <- rbind(get0("plc", ifnotfound=NULL), data.table(test=paste0("fake launch rq", fake), outcome=y, b=ct[1], se=ct[2], p=ct[4]))
   }
 }
 # Same thing but comparing the paper's treated states to the late states directly (both 'legalizing' states)
@@ -23,5 +24,7 @@ lc <- copy(late); lc[, treat := 0L]
 p <- rbind(early, lc, fill=TRUE)
 for (y in c("cr_property_crime","cr_auto_theft","cr_larceny","cr_burglary")) {
   ct <- coeftable(feols(as.formula(paste(y,"~treat|agency_id+running_quarter")), p, cluster=~state_id))["treat",]
+  plc <- rbind(plc, data.table(test="paper cohort vs late legalizers", outcome=y, b=ct[1], se=ct[2], p=ct[4]))
   cat(sprintf("  %-18s %7.1f (SE %5.1f, p=%.3f)\n", y, ct[1], ct[2], ct[4]))
 }
+fwrite(plc, "results/placebo.csv")

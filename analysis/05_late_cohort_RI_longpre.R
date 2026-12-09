@@ -12,7 +12,10 @@ for (y in ys) {
   a <- summary(m, agg="ATT")$coeftable["ATT",]
   m2 <- feols(as.formula(paste(y,"~ treat | agency_id + running_quarter")), L, cluster=~state_id); b <- coeftable(m2)["treat",]
   cat(sprintf("  %-18s SunAb ATT %6.1f (SE %5.1f, p=%.3f) | TWFE %6.1f (SE %5.1f, p=%.3f)\n", y, a[1],a[2],a[4], b[1],b[2],b[4]))
+  late_att <- rbind(get0("late_att", ifnotfound=NULL), data.table(outcome=y, est=c("Sun-Abraham","TWFE"), b=c(a[1],b[1]), se=c(a[2],b[2]), p=c(a[4],b[4])))
+  ct <- coeftable(m); late_es <- rbind(get0("late_es", ifnotfound=NULL), data.table(outcome=y, k=as.numeric(sub(".*::","",rownames(ct))), b=ct[,1], se=ct[,2]))
 }
+fwrite(late_att, "results/late_cohort_att.csv"); fwrite(late_es, "results/late_cohort_eventstudy.csv")
 cat("  Sun-Abraham event-time coefs for auto theft & property (late cohort):\n")
 for (y in c("cr_property_crime","cr_auto_theft")) {
   m <- feols(as.formula(paste(y,"~ sunab(launch_running_quarter, running_quarter) | agency_id + running_quarter")), L, cluster=~state_id)
@@ -33,8 +36,11 @@ base <- merge(d[, !c("launch_running_quarter")], st, by="state")
 for (y in c("cr_property_crime","cr_auto_theft","cr_larceny")) {
   obs <- est(base, y)
   perm <- replicate(2000, { s2 <- copy(st); s2[, L := sample(L)]; est(merge(d[, !c("launch_running_quarter")], s2, by="state"), y) })
+  ri <- rbind(get0("ri", ifnotfound=NULL), data.table(outcome=y, observed=obs, perm=perm))
   cat(sprintf("  %-18s observed %6.1f  RI p (two-sided) = %.3f  [perm 95th pct |b| = %.1f]\n", y, obs, mean(abs(perm) >= abs(obs)), quantile(abs(perm), .95)))
 }
+
+fwrite(ri, "results/ri_permutations.csv")
 
 ## C. Long pre-period: panel 2 (2014-2024), paper's treated cohort, event study by year relative to launch
 cat("\nC. Panel 2 (2014+) event study, paper's cohorts (launch 2019Q1-2021Q1) vs never-treated; ref = -1\n")
@@ -47,5 +53,7 @@ cat("  treated cities:", uniqueN(p2[is_ever_treated==1]$agency_id), " states:", 
 for (y in ys) {
   m <- feols(as.formula(paste(y,"~ i(ybin, is_ever_treated, ref=-1) | agency_id + running_quarter")), p2, cluster=~state_id)
   ct <- coeftable(m)
+  longpre <- rbind(get0("longpre", ifnotfound=NULL), data.table(outcome=y, year=as.numeric(sub(".*::(-?[0-9]+):.*","\\1",rownames(ct))), b=ct[,1], se=ct[,2]))
   cat(sprintf("  %-18s %s\n", y, paste(sprintf("yr%+d: %5.0f(%3.0f)", as.numeric(sub(".*::(-?[0-9]+):.*","\\1",rownames(ct))), ct[,1], ct[,2]), collapse="  ")))
 }
+fwrite(longpre, "results/longpre_eventstudy_yearly.csv")

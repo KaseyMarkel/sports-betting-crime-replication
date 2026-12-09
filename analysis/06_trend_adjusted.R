@@ -26,6 +26,18 @@ boot <- function(y, trend, B=300) {
 cat("Panel 2 (2014-2024), paper's cohorts, horizon 0..+15 quarters. ATT per 100k per quarter [state-block bootstrap SE]\n")
 cat(sprintf("%-18s %-26s %-26s %-26s\n","", "no trend (=parallel trends)", "treated-group linear trend", "city-specific linear trends"))
 for (y in ys) {
-  out <- sapply(c("none","group","city"), function(tr) { e <- imp(p2, y, tr); b <- boot(y, tr); sprintf("%6.1f [SE %5.1f]", e, sd(b, na.rm=TRUE)) })
+  out <- sapply(c("none","group","city"), function(tr) { e <- imp(p2, y, tr); b <- boot(y, tr)
+    tadj <<- rbind(get0("tadj", ifnotfound=NULL), data.table(outcome=y, trend=tr, b=e, se=sd(b, na.rm=TRUE)))
+    sprintf("%6.1f [SE %5.1f]", e, sd(b, na.rm=TRUE)) })
   cat(sprintf("%-18s %-26s %-26s %-26s\n", y, out[1], out[2], out[3]))
 }
+fwrite(tadj, "results/trend_adjusted.csv")
+# Per-quarter gap between observed and imputed counterfactual (point estimates), for the figure
+imp_path <- function(y, trend) {
+  u <- p2[D==0 & !is.na(get(y))]
+  f <- switch(trend, none = paste(y, "~ 1 | agency_id + running_quarter"), group = paste(y, "~ is_ever_treated:t | agency_id + running_quarter"))
+  m <- feols(as.formula(f), u, notes=FALSE)
+  tp <- p2[is_ever_treated==1 & !is.na(get(y))]; tp[, yhat := predict(m, newdata=tp)]
+  tp[, .(gap = mean(get(y) - yhat, na.rm=TRUE)), by=qsl][, `:=`(outcome=y, trend=trend)]
+}
+fwrite(rbindlist(lapply(ys, function(y) rbind(imp_path(y,"none"), imp_path(y,"group")))), "results/trend_adjusted_path.csv")
