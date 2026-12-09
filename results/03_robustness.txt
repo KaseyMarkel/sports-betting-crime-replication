@@ -1,0 +1,37 @@
+Spec                                             property           auto               larceny            burglary          
+1 Paper baseline (rate, TWFE)                      73.93 (22.80)***    23.80 (10.37)**     42.54 (12.88)***     7.58 ( 4.16)*   
+2 + unemployment                                   69.12 (24.73)**     22.78 (11.13)*      39.31 (13.24)***     7.03 ( 4.61)    
+3 Census division x quarter FE                     82.79 (33.11)**     27.23 (15.35)*      41.62 (15.94)**     13.93 ( 5.34)**  
+4 Population-weighted                              84.04 (29.40)***    29.16 (14.21)*      47.72 (14.87)***     7.17 ( 7.41)    
+5 Poisson counts, pop offset (coef=log pts)         0.10 ( 0.03)***     0.17 ( 0.06)***     0.08 ( 0.02)***     0.05 ( 0.06)    
+6 Poisson + division x quarter FE                   0.13 ( 0.04)***     0.17 ( 0.11)        0.10 ( 0.03)***     0.16 ( 0.06)*** 
+7 log(rate+1)                                       0.12 ( 0.03)***     0.19 ( 0.07)***     0.10 ( 0.03)***     0.10 ( 0.04)**  
+8 Drop Colorado                                    49.65 (16.82)***    12.38 ( 4.89)**     33.68 (13.57)**      3.57 ( 3.93)    
+9 Drop Texas (half the controls)                   76.37 (25.77)***    21.29 (10.06)**     46.84 (16.29)***     8.21 ( 4.64)*   
+10 Drop CO, division x quarter FE                  42.41 (12.74)***     7.05 (12.34)       28.09 ( 6.82)***     7.24 ( 3.92)*   
+
+Leave-one-state-out (auto theft & property, paper spec):
+  drop CA  (tr=0, n= 14)  property   73.8 (p=0.004)   auto   22.7 (p=0.041)
+  drop CO  (tr=1, n= 19)  property   49.6 (p=0.007)   auto   12.4 (p=0.019)
+  drop GA  (tr=0, n=  2)  property   73.1 (p=0.004)   auto   23.7 (p=0.033)
+  drop HI  (tr=0, n=  1)  property   72.6 (p=0.004)   auto   23.8 (p=0.032)
+  drop ID  (tr=0, n=  8)  property   69.8 (p=0.006)   auto   22.9 (p=0.038)
+  drop IL  (tr=1, n=  1)  property   75.4 (p=0.003)   auto   23.8 (p=0.033)
+  drop IN  (tr=1, n=  2)  property   77.2 (p=0.003)   auto   24.4 (p=0.031)
+  drop MI  (tr=1, n= 21)  property   72.8 (p=0.024)   auto   26.2 (p=0.072)
+  drop MN  (tr=0, n= 19)  property   77.2 (p=0.003)   auto   23.9 (p=0.030)
+  drop MO  (tr=0, n= 11)  property   66.3 (p=0.005)   auto   23.1 (p=0.037)
+  drop MS  (tr=0, n=  1)  property   74.0 (p=0.004)   auto   23.8 (p=0.032)
+  drop ND  (tr=0, n=  3)  property   76.5 (p=0.003)   auto   23.8 (p=0.032)
+  drop NE  (tr=0, n=  3)  property   73.5 (p=0.004)   auto   23.6 (p=0.033)
+  drop NH  (tr=1, n=  2)  property   76.3 (p=0.003)   auto   24.8 (p=0.028)
+  drop OR  (tr=1, n= 12)  property   81.2 (p=0.004)   auto   27.8 (p=0.021)
+  drop PA  (tr=1, n=  2)  property   75.4 (p=0.004)   auto   24.0 (p=0.035)
+  drop RI  (tr=1, n=  4)  property   80.5 (p=0.002)   auto   25.5 (p=0.027)
+  drop SD  (tr=0, n=  2)  property   74.8 (p=0.004)   auto   23.9 (p=0.031)
+  drop TN  (tr=1, n=  4)  property   76.6 (p=0.003)   auto   22.8 (p=0.049)
+  drop TX  (tr=0, n= 67)  property   76.4 (p=0.007)   auto   21.3 (p=0.046)
+  drop UT  (tr=0, n=  1)  property   74.2 (p=0.004)   auto   23.7 (p=0.033)
+  drop VA  (tr=1, n= 12)  property   72.0 (p=0.010)   auto   27.3 (p=0.026)
+  drop WA  (tr=0, n=  3)  property   76.6 (p=0.003)   auto   26.0 (p=0.017)
+  drop WI  (tr=0, n=  1)  property   74.1 (p=0.004)   auto   23.7 (p=0.032)

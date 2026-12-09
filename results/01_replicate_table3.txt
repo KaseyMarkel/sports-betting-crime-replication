@@ -1,0 +1,15 @@
+N cities: 215  treated: 79  obs: 5467 
+                          model 1       model 2       model 3      model 4
+Dependent Var.: cr_property_crime cr_auto_theft    cr_larceny  cr_burglary
+                                                                          
+treat               73.9** (22.8)  23.8* (10.4) 42.5** (12.9) 7.58. (4.16)
+Fixed-Effects:  ----------------- ------------- ------------- ------------
+agency_id                     Yes           Yes           Yes          Yes
+running_quarter               Yes           Yes           Yes          Yes
+_______________ _________________ _____________ _____________ ____________
+S.E.: Clustered      by: state_id  by: state_id  by: state_id by: state_id
+Observations                5,466         5,466         5,467        5,467
+R2                        0.89868       0.81901       0.89090      0.85608
+Within R2                 0.02000       0.01976       0.01289      0.00511
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

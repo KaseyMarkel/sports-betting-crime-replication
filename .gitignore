@@ -1,0 +1,6 @@
+osf/
+Rlib/
+output/
+*.rds
+.Rhistory
+.DS_Store

@@ -1,0 +1,20 @@
+A. LATE legalizers (AZ CT NY AR WY MA OH KY NC) AFTER launch vs never-treated
+  cr_property_crime  SunAb ATT   -0.6 (SE   8.8, p=0.944) | TWFE   45.6 (SE  21.4, p=0.044)
+  cr_auto_theft      SunAb ATT    5.3 (SE   4.5, p=0.258) | TWFE   11.9 (SE   7.7, p=0.134)
+  cr_larceny         SunAb ATT   -1.7 (SE   5.0, p=0.743) | TWFE   32.0 (SE  17.7, p=0.084)
+  cr_burglary        SunAb ATT   -4.2 (SE   2.7, p=0.128) | TWFE    1.6 (SE   3.8, p=0.671)
+  Sun-Abraham event-time coefs for auto theft & property (late cohort):
+    cr_property_crime : -6:-47  -5:-58  -4:-72  -3:-52  -2:-8  0:-7  1:-10  2:-5  3:-10  4:-4  5:22  6:43  7:16  8:-32  9:-7  10:0 
+    cr_auto_theft : -6:-11  -5:-11  -4:-10  -3:-10  -2:-3  0:1  1:-1  2:-2  3:0  4:5  5:12  6:15  7:6  8:7  9:11  10:9 
+
+B. State-level randomization inference (paper's panel 3a, 2000 permutations)
+  cr_property_crime  observed   73.9  RI p (two-sided) = 0.011  [perm 95th pct |b| = 54.2]
+  cr_auto_theft      observed   23.8  RI p (two-sided) = 0.026  [perm 95th pct |b| = 20.8]
+  cr_larceny         observed   42.5  RI p (two-sided) = 0.010  [perm 95th pct |b| = 32.5]
+
+C. Panel 2 (2014+) event study, paper's cohorts (launch 2019Q1-2021Q1) vs never-treated; ref = -1
+  treated cities: 75  states: CO IL IN MI NH OR PA RI TN VA 
+  cr_property_crime  yr-5:   -36( 37)  yr-4:   -19( 22)  yr-3:   -10( 19)  yr-2:    16( 13)  yr+0:    30( 23)  yr+1:    52( 30)  yr+2:    67( 30)  yr+3:    64( 25)
+  cr_auto_theft      yr-5:    -7(  6)  yr-4:    -4(  5)  yr-3:    -4(  4)  yr-2:    -1(  2)  yr+0:     8(  6)  yr+1:    16(  8)  yr+2:    19(  8)  yr+3:     4(  5)
+  cr_larceny         yr-5:   -25( 27)  yr-4:   -14( 17)  yr-3:    -9( 14)  yr-2:    12(  9)  yr+0:    17( 13)  yr+1:    29( 20)  yr+2:    35( 22)  yr+3:    37( 19)
+  cr_burglary        yr-5:    -4(  9)  yr-4:    -1(  6)  yr-3:     2(  4)  yr-2:     6(  2)  yr+0:     5(  4)  yr+1:     7(  5)  yr+2:    13(  5)  yr+3:    22( 10)

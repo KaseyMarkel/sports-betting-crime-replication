@@ -1,0 +1,19 @@
+Late states used as placebo: AR AZ CT KY MA NC NY OH WY  cities: 98 
+
+PLACEBO: fake launch at rq 10 (2020Q2), pre-launch data only
+  cr_property_crime      3.2 (SE  19.1, p=0.868)
+  cr_auto_theft          1.5 (SE   5.2, p=0.783)
+  cr_larceny            10.7 (SE  13.6, p=0.438)
+  cr_burglary           -9.0 (SE   5.4, p=0.112)
+
+PLACEBO: fake launch at rq 13 (2021Q1), pre-launch data only
+  cr_property_crime      9.3 (SE  13.8, p=0.504)
+  cr_auto_theft          3.6 (SE   4.7, p=0.447)
+  cr_larceny             7.0 (SE  10.9, p=0.531)
+  cr_burglary           -1.3 (SE   4.3, p=0.760)
+
+Paper's treated cohort vs LATE legalizers (not-yet-treated as control), main window:
+  cr_property_crime     55.1 (SE  26.0, p=0.048)
+  cr_auto_theft         19.7 (SE  11.5, p=0.106)
+  cr_larceny            23.7 (SE  12.7, p=0.078)
+  cr_burglary           11.8 (SE   6.2, p=0.073)
