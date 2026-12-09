@@ -37,6 +37,11 @@ quarter. Blue: numbers published in the paper and its appendix. Orange: this rea
 - **What remains is a possible auto-theft effect of about 10 per 100k per quarter (SE 7).** It is driven by Colorado
   and peaks in 2022–23, the years of the national surge in car thefts. The "sports city" result rests on three
   cities ([section 6](#6-auto-theft-and-the-sports-city-result)).
+- **Nothing is corrected for multiple comparisons, and many tests go unreported.** The authors' code runs about 340
+  regressions; the paper reports 53. After a family-wise correction across the nine main outcomes, auto theft, the
+  paper's featured result, is no longer significant (Holm p = 0.22). Unreported interactions show the "effect" is
+  *larger* in high-income cities and *smaller* in high-poverty ones, the opposite of what a financial-distress
+  mechanism predicts ([section 7](#7-multiple-comparisons-and-unreported-tests)).
 
 **Bottom line:** the +13% headline mostly reflects which states legalized, not what legalization did. The data cannot
 rule out a small effect on auto theft, but they do not establish one.
@@ -207,7 +212,79 @@ treated (dot marks the betting launch). Orange: control.*
 Denver's auto theft more than doubled starting in 2020. Kansas City, Dallas and Seattle, none of which had legal
 online betting, also roughly doubled about a year later. Dropping Denver alone halves the interaction (110 → 56).
 
-## 7. Smaller issues
+## 7. Multiple comparisons and unreported tests
+
+The paper tests many outcomes and subgroups and reports each at its own unadjusted p-value. It never mentions any
+correction for multiple comparisons (Bonferroni, Holm, false discovery rate, or a permutation-based method). The
+authors' analysis script (`modeling_main.Rmd`) also runs more tests than the paper reports:
+
+| Family | Reported in the paper | Run by the authors' code |
+|---|---|---|
+| Main outcomes (4 property + 5 violent) | 9 | 9 |
+| Heterogeneity interactions | 12 (4 property outcomes × college, young, sports) | 45 (9 outcomes × 5 moderators, adding household income and poverty) |
+| Arrest regressions | 32 (4 property crimes × 4 age–sex groups × 2 models) | 288 (18 offense types × 4 groups × 4 models) |
+
+I reproduced every one of these (the reported coefficients match the paper exactly) and applied standard corrections
+within each family:
+
+![multiple testing](figures/fig11_multiple_testing.png)
+
+*Figure 11. Left: p-values for the nine main outcomes, as published (blue) and after correcting for testing nine
+outcomes. Holm (green) controls the chance of any false positive. Westfall–Young (orange) does the same using 1,000
+reshufflings of launch dates across states, which allows for correlation between outcomes and for having only 10
+treated states. Right: the 12 reported heterogeneity tests, corrected for the 45 the code runs. Vertical line:
+p = 0.05.*
+
+| Main outcome | Estimate (SE) | Published p | Holm (9) | Benjamini–Hochberg (9) | Westfall–Young (9) |
+|---|---|---|---|---|---|
+| Property | 73.9 (22.8) | 0.004 | 0.029 | 0.016 | 0.084 |
+| Larceny | 42.5 (12.9) | 0.003 | 0.028 | 0.016 | 0.077 |
+| Auto theft | 23.8 (10.4) | 0.031 | 0.22 | 0.094 | 0.32 |
+| Burglary | 7.6 (4.2) | 0.082 | 0.49 | 0.18 | 0.50 |
+| 5 violent outcomes | — | 0.12–0.98 | ≥ 0.58 | ≥ 0.21 | ≥ 0.56 |
+
+- **Property crime and larceny survive the simple corrections, but not the permutation-based one.** Clustered
+  standard errors with only 10 treated states are too small. Reshuffling launch dates gives the more honest
+  reference distribution, and against it no outcome clears p = 0.05 once the nine outcomes are accounted for.
+- **Auto theft does not survive any correction.** That matters because auto theft carries most of the paper's
+  narrative: its "40% increase", the sports-city and young-population results, and the arrest analysis by age and sex.
+- **Heterogeneity:** one reported interaction is robust to correction: auto theft × college enrollment (Holm-adjusted
+  p = 0.009 over 45 tests). The three sports-culture interactions sit right at the false-discovery line
+  (BH p = 0.047) and fail Holm (p ≈ 0.35). The young-population interaction fails both.
+- **Arrests:** 9 of the 32 reported coefficients have p < 0.05, but 3 of those are *negative* (fewer arrests after
+  legalization). After correction, 3 survive (Benjamini–Hochberg over 32): auto-theft arrests for women and men aged
+  40+, and burglary arrests for men 18–39. The paper's headline arrest result, auto theft among men aged 18–39
+  (3.40, p = 0.046), does not survive (BH p = 0.16). The surviving auto-theft effects are in the *older* group,
+  which cuts against the paper's emphasis on young men.
+
+The tests that were run but not reported tell a coherent story of their own:
+
+![unreported tests](figures/fig12_unreported_tests.png)
+
+*Figure 12. Left: how much larger the legalization "effect" is in cities with above-median household income (blue)
+or above-median poverty (orange), from interactions the authors' code runs but the paper does not report. 95%
+intervals. Right: of the 16 arrest regressions per offense type (4 age–sex groups × 4 specifications), how many show
+a significant increase or decrease. The 4 specifications are near-duplicates, so significant results come in groups
+of 2–4. Read this panel for direction, not as a count of independent findings.*
+
+| Interaction (not reported) | Property | Larceny | Burglary | Auto theft |
+|---|---|---|---|---|
+| × high median household income | +65.9 (20.6), p = 0.004 | +40.1 (14.2), p = 0.009 | +22.9 (6.1), p = 0.001 | +2.9 (11.7), p = 0.81 |
+| × high poverty rate | −46.1 (17.4), p = 0.014 | −25.8 (9.9), p = 0.016 | −13.8 (4.7), p = 0.007 | −6.4 (12.8), p = 0.62 |
+
+- **The "effect" is concentrated in richer, lower-poverty cities.** If gambling losses push people into theft out
+  of financial desperation, the effect should be largest where households have the least cushion. These
+  interactions point the other way, and several survive correction over all 45 interactions (BH p = 0.025–0.06).
+  Two caveats apply. Sports bettors skew toward higher-income men, so richer cities may simply have more betting.
+  And with only 10 treated states, a city-level income split partly reflects *which states* are richer.
+- **Arrests for the crimes most tied to gambling debt go down.** Studies of offending by problem gamblers commonly
+  report fraud, forgery and embezzlement. In the authors' arrest regressions, every significant result for these offenses
+  is a *decrease* (fraud 8 of 16, forgery 4, embezzlement 4), as is every significant result for larceny and for
+  gambling offenses themselves. Increases appear for auto theft, burglary, robbery and stolen property. A mix that
+  splits by offense type like this looks more like post-2020 changes in policing and recording than a single
+  financial-strain mechanism.
+
+## 8. Smaller issues
 
 - **Table 2 reports counts but labels them as rates.** The "rate" summary statistics (mean 1,493, max 27,231 per
   100k) are raw crime counts. The true rate mean is 652 and the max 2,447. The paper's "13% of the median" happens to
@@ -221,7 +298,7 @@ online betting, also roughly doubled about a year later. Dropping Denver alone h
   of all property crime. If 1% of residents became problem gamblers, each would need to add about 0.4 *reported*
   thefts a year.
 
-## 8. Caveats
+## 9. Caveats
 
 - **Trend adjustment can remove a real effect.** If betting harms built up gradually, a linear trend fitted only
   to pre-launch years could not absorb them. But the trends here start in 2014, five years before any launch, so
@@ -232,7 +309,10 @@ online betting, also roughly doubled about a year later. Dropping Denver alone h
   suggests, North Carolina, Massachusetts and Ohio contribute little. Arizona, Connecticut and New York have 12–14
   quarters.
 - **Few clusters.** With 10 treated states, every standard error here, including bootstrap ones, is approximate.
-- **No arrest analysis.** I have not re-examined the arrest results by age and sex (the paper's Table 5).
+- **Arrest analysis is limited.** I reproduced and corrected the paper's arrest regressions but did not apply the
+  long-panel or later-legalizer tests to them.
+- **This reanalysis also runs many tests.** Correction can only make the null results here more null. It would,
+  however, weaken the one residual result, auto theft at about 10 (SE 7), further.
 
 ## Method details
 
@@ -244,6 +324,9 @@ online betting, also roughly doubled about a year later. Dropping Denver alone h
 - **Imputation estimator:** the model is fitted on untreated observations with city and quarter effects, plus either
   a treated-group linear time trend or city-specific linear trends. It predicts treated post-launch outcomes up to
   +15 quarters. The bootstrap resamples treated and control states separately, with replacement.
+- **Multiple testing:** p-values come from state-clustered fixest models, as in the paper. Holm and
+  Benjamini–Hochberg are applied within each family. Westfall–Young is a free stepdown on max-|t|, using 1,000
+  permutations of launch dates across the 24 states with the paper's window rule reapplied each time.
 - **Later legalizers:** `sunab()` in fixest, with never-treated as the reference group and launch quarters from
   the authors' panel.
 
@@ -254,7 +337,7 @@ Requirements: R (≥ 4.2) with `data.table` and `fixest`, and Python 3 with `pan
 
 ```bash
 ./get_data.sh    # downloads the authors' OSF package into ./osf (~20 MB)
-./run_all.sh     # runs analysis/01–07 (R) and 08_figures.py; writes results/ and figures/
+./run_all.sh     # runs analysis/01–09 (R) and 08_figures.py; writes results/ and figures/
 ```
 
 | Script | What it does |
@@ -267,8 +350,9 @@ Requirements: R (≥ 4.2) with `data.table` and `fixest`, and Python 3 with `pan
 | `06_trend_adjusted.R` | Imputation estimator with trends, state-block bootstrap |
 | `07_export_figure_data.R` | Raw trends, quarterly event studies, sample map, sports cities |
 | `08_figures.py` | Every figure in this README, from the CSVs in `results/` |
+| `09_multiple_testing.R` | Every test the authors' code runs, with Holm, BH and Westfall–Young corrections |
 
-Scripts 05 and 06 take several minutes. The text logs and CSVs in `results/` are the outputs that every number
+Scripts 05, 06 and 09 take several minutes. The text logs and CSVs in `results/` are the outputs that every number
 above comes from.
 
 This repository contains no data; all inputs come from the authors' public OSF package. It is an independent

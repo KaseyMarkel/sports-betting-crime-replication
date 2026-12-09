@@ -281,3 +281,79 @@ ax.text(0.01, 0.97, "blue: treated (dot = betting launch)   orange: control", tr
 fig.savefig(OUT / "fig10_sports_cities.png")
 plt.close(fig)
 print("figures written to", OUT)
+
+# ---------------------------------------------------------------- Fig 11: multiple-testing corrections
+mt = pd.read_csv(R / "mt_main_outcomes.csv")
+het = pd.read_csv(R / "mt_heterogeneity.csv")
+NAMES = {"cr_property_crime": "Property", "cr_auto_theft": "Auto theft", "cr_larceny": "Larceny", "cr_burglary": "Burglary",
+         "cr_violent_crime": "Violent", "cr_murder": "Murder", "cr_robbery": "Robbery", "cr_aggravated_assault": "Assault", "cr_rape": "Rape"}
+MODS = {"high_college_enrollment": "college", "high_young_pop": "young", "high_sports": "sports"}
+fig, axes = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.55})
+ax = axes[0]
+mt = mt.sort_values("p")
+for i, r in enumerate(mt.itertuples()):
+    y = -i
+    ax.plot([r.p, r.p_wy], [y, y], color=LIGHT, lw=2, zorder=1)
+    ax.plot(r.p, y, "o", color=BLUE, ms=8, mec="white", mew=1.5, zorder=3)
+    ax.plot(r.p_holm, y, "s", color=AQUA, ms=7, mec="white", mew=1.5, zorder=3)
+    ax.plot(r.p_wy, y, "D", color=ORANGE, ms=7, mec="white", mew=1.5, zorder=3)
+ax.set_yticks(-np.arange(len(mt))); ax.set_yticklabels([NAMES[o] for o in mt.outcome], color=INK)
+ax.set_xscale("log"); ax.set_xlim(0.001, 1.2); ax.axvline(0.05, color=INK2, lw=0.8)
+ax.set_title("Main outcomes (paper Tables 3 and 6)"); ax.set_xlabel("p-value (log scale)"); ax.grid(axis="y", visible=False)
+from matplotlib.lines import Line2D
+def mlegend(ax, items):
+    hs = [Line2D([], [], marker=mk, color=c, ls="", ms=7, label=lab) for lab, mk, c in items]
+    ax.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, fontsize=8, handletextpad=0.3, columnspacing=1.2)
+mlegend(ax, [("as published", "o", BLUE), ("Holm, 9 outcomes", "s", AQUA), ("Westfall–Young permutation", "D", ORANGE)])
+ax = axes[1]
+h = het[het.reported].sort_values("p")
+for i, r in enumerate(h.itertuples()):
+    y = -i
+    ax.plot([r.p, r.p_holm_all], [y, y], color=LIGHT, lw=2, zorder=1)
+    ax.plot(r.p, y, "o", color=BLUE, ms=8, mec="white", mew=1.5, zorder=3)
+    ax.plot(r.p_bh_all, y, "s", color=AQUA, ms=7, mec="white", mew=1.5, zorder=3)
+    ax.plot(r.p_holm_all, y, "D", color=ORANGE, ms=7, mec="white", mew=1.5, zorder=3)
+ax.set_yticks(-np.arange(len(h))); ax.set_yticklabels([f"{NAMES[r.outcome]} × {MODS[r.moderator]}" for r in h.itertuples()], color=INK)
+ax.set_xscale("log"); ax.set_xlim(0.0001, 1.2); ax.axvline(0.05, color=INK2, lw=0.8)
+ax.set_title("The 12 reported heterogeneity tests (of 45 run)"); ax.set_xlabel("p-value (log scale)"); ax.grid(axis="y", visible=False)
+mlegend(ax, [("as published", "o", BLUE), ("Benjamini–Hochberg, all 45", "s", AQUA), ("Holm, all 45", "D", ORANGE)])
+fig.savefig(OUT / "fig11_multiple_testing.png")
+plt.close(fig)
+
+# ---------------------------------------------------------------- Fig 12: unreported income / poverty interactions; arrest signs
+arr = pd.read_csv(R / "mt_arrests.csv")
+fig, axes = plt.subplots(1, 2, figsize=(13, 4.2), gridspec_kw={"width_ratios": [1, 1.1], "wspace": 0.35})
+ax = axes[0]
+rows = [(o, m) for o in ["cr_property_crime", "cr_larceny", "cr_burglary", "cr_auto_theft"] for m in ["high_hh_income", "high_poverty"]]
+for i, (o, m) in enumerate(rows):
+    r = het[(het.outcome == o) & (het.moderator == m)].iloc[0]
+    c = BLUE if m == "high_hh_income" else ORANGE
+    y = -i - (i // 2) * 0.6
+    ax.plot([r.b - 1.96 * r.se, r.b + 1.96 * r.se], [y, y], color=c, lw=2, solid_capstyle="round")
+    ax.plot(r.b, y, "o", color=c, ms=8, mec="white", mew=1.5, zorder=3)
+    if i % 2 == 0:
+        ax.text(-0.02, y - 0.5, NAMES[o], transform=ax.get_yaxis_transform(), ha="right", va="center", color=INK)
+zero(ax, "x"); ax.set_yticks([]); ax.grid(axis="y", visible=False)
+ax.set_title("Run by the authors' code, not reported:\nextra effect in richer vs poorer cities")
+ax.set_xlabel("Interaction with legalization, " + Y_UNIT.lower())
+ax.text(0.02, 0.985, "● high median income", color=BLUE, transform=ax.transAxes, ha="left", va="top", fontsize=8)
+ax.text(0.02, 0.925, "● high poverty rate", color=ORANGE, transform=ax.transAxes, ha="left", va="top", fontsize=8)
+ax = axes[1]
+CR = {"auto_theft": "Auto theft", "burglary": "Burglary", "larceny": "Larceny", "property_crime": "Property (total)",
+      "robbery": "Robbery", "stolen_property": "Stolen property", "fraud": "Fraud", "forgery": "Forgery",
+      "embezzlement": "Embezzlement", "gambling": "Gambling", "drug": "Drugs", "vandalism": "Vandalism"}
+g = arr[arr.crime.isin(CR)].groupby("crime").apply(lambda x: pd.Series({"pos": ((x.p < .05) & (x.b > 0)).sum(), "neg": ((x.p < .05) & (x.b < 0)).sum(), "n": x.p.notna().sum()}))
+g = g.loc[list(CR)]
+yy = -np.arange(len(g))
+ax.barh(yy, g.pos, color=BLUE, height=0.6, label="significant increase")
+ax.barh(yy, -g.neg, color=ORANGE, height=0.6, label="significant decrease")
+ax.set_yticks(yy); ax.set_yticklabels([CR[c] for c in g.index], color=INK)
+ax.axvline(0, color=INK2, lw=0.8); ax.grid(axis="y", visible=False)
+ax.set_xlim(-9, 9); ax.set_xticks([-8, -4, 0, 4, 8]); ax.set_xticklabels(["8", "4", "0", "4", "8"])
+ax.set_xlabel("Arrest regressions with p < 0.05 (of 16 per crime type)")
+ax.set_title("Arrests: 16 regressions per crime type\n(4 age–sex groups × 4 specifications)")
+ax.text(0.98, 0.03, "increase →", color=BLUE, transform=ax.transAxes, ha="right", fontsize=8)
+ax.text(0.02, 0.03, "← decrease", color=ORANGE, transform=ax.transAxes, ha="left", fontsize=8)
+fig.savefig(OUT / "fig12_unreported_tests.png")
+plt.close(fig)
+print("multiple-testing figures written")

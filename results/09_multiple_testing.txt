@@ -1,0 +1,91 @@
+A. Nine main outcomes (Tables 3 and 6). Cluster-robust p, then family-wise corrections
+                 outcome     b    se      p bonferroni  holm    BH westfall_young
+                  <char> <num> <num>  <num>      <num> <num> <num>          <num>
+1:     cr_property_crime 73.93 22.80 0.0036      0.032 0.029 0.016          0.084
+2:         cr_auto_theft 23.80 10.37 0.0312      0.281 0.218 0.094          0.315
+3:            cr_larceny 42.54 12.88 0.0031      0.028 0.028 0.016          0.077
+4:           cr_burglary  7.58  4.16 0.0816      0.734 0.489 0.184          0.503
+5:      cr_violent_crime  4.90  4.73 0.3118      1.000 1.000 0.401          0.772
+6:             cr_murder  0.24  0.15 0.1157      1.000 0.578 0.208          0.556
+7:            cr_robbery  1.65  1.55 0.2966      1.000 1.000 0.401          0.772
+8: cr_aggravated_assault  2.44  3.73 0.5187      1.000 1.000 0.584          0.810
+9:               cr_rape -0.02  0.80 0.9768      1.000 1.000 0.977          0.982
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+The variable 'high_college_enrollment' has been removed because of collinearity (see $collin.var).
+The variable 'high_young_pop' has been removed because of collinearity (see $collin.var).
+The variable 'high_sports' has been removed because of collinearity (see $collin.var).
+The variable 'high_hh_income' has been removed because of collinearity (see $collin.var).
+The variable 'high_poverty' has been removed because of collinearity (see $collin.var).
+
+B. Heterogeneity interactions: 12 reported in the paper (of 45 the code runs)
+              outcome               moderator     b    se      p holm_12 BH_12 holm_45 BH_45
+               <char>                  <char> <num> <num>  <num>   <num> <num>   <num> <num>
+ 1: cr_property_crime high_college_enrollment 118.1 104.6 0.2701   1.000 0.360   1.000 0.450
+ 2: cr_property_crime          high_young_pop   3.9  13.1 0.7666   1.000 0.836   1.000 0.821
+ 3: cr_property_crime             high_sports 237.0  83.9 0.0096   0.096 0.032   0.360 0.047
+ 4:     cr_auto_theft high_college_enrollment  34.0   7.7 0.0002   0.002 0.002   0.009 0.009
+ 5:     cr_auto_theft          high_young_pop  10.6   4.3 0.0227   0.181 0.054   0.748 0.076
+ 6:     cr_auto_theft             high_sports 110.1  39.5 0.0105   0.096 0.032   0.379 0.047
+ 7:        cr_larceny high_college_enrollment  64.4  95.6 0.5076   1.000 0.609   1.000 0.634
+ 8:        cr_larceny          high_young_pop  -1.5  12.5 0.9040   1.000 0.904   1.000 0.907
+ 9:        cr_larceny             high_sports 107.1  37.3 0.0087   0.095 0.032   0.338 0.047
+10:       cr_burglary high_college_enrollment  19.8  11.6 0.1029   0.618 0.176   1.000 0.211
+11:       cr_burglary          high_young_pop  -5.1   4.2 0.2351   1.000 0.353   1.000 0.424
+12:       cr_burglary             high_sports  19.8   9.1 0.0404   0.283 0.081   1.000 0.114
+  Unreported interactions (income, poverty, violent outcomes): 33 run, 11 with p < 0.05
+
+C. Arrest regressions. Reported in paper: 32  Run by the code: 288 
+  Reported: 9 with p<0.05 (6 positive, 3 negative); expected by chance alone: 1.6
+  All runs: 72 with p<0.05 (33 positive, 39 negative); expected by chance alone: 14.4
+  Reported arrest coefficients with p < 0.05, after correction:
+            crime          group     variant      b    se      p holm_32 BH_32 BH_all
+           <char>         <char>      <char>  <num> <num>  <num>   <num> <num>  <num>
+1:     auto_theft female_40_over m0_division   0.68  0.15 0.0001   0.004 0.003  0.009
+2:     auto_theft   male_40_over m0_division   2.84  0.64 0.0002   0.006 0.003  0.009
+3:       burglary     male_18_39 m0_division  12.58  3.20 0.0007   0.020 0.007  0.019
+4:        larceny female_40_over  m0_default  -7.95  3.17 0.0197   0.571 0.150  0.125
+5:       burglary female_40_over m0_division   1.31  0.55 0.0252   0.707 0.150  0.135
+6: property_crime female_40_over  m0_default  -7.51  3.23 0.0292   0.789 0.150  0.145
+7:     auto_theft   female_18_39 m0_division   1.35  0.60 0.0329   0.855 0.150  0.153
+8:        larceny   female_18_39 m0_division -24.44 11.35 0.0421   1.000 0.164  0.176
+9:     auto_theft     male_18_39 m0_division   3.40  1.61 0.0461   1.000 0.164  0.184
+  Survive BH (FDR 5%) among the 32 reported: 3; among all 288: 14
