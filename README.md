@@ -470,7 +470,7 @@ predicts. Three reasons for caution:
 
 ## 12. Synthetic difference-in-differences
 
-SYNTHDID_PLACEHOLDER
+*Pending: `analysis/14_synthdid.R` is still running. Results will be added here.*
 
 ## 13. Police staffing and the income pattern within states
 
