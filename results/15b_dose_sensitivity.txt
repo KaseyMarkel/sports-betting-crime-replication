@@ -1,0 +1,5 @@
+property  all:   80.3 ( 16.1, p=0.000) | drop_MD:   64.9 ( 13.7, p=0.000) | drop_MD_NY_MA:   49.1 ( 24.5, p=0.070) | plus_northeast:   80.5 ( 16.7, p=0.000) | plus_city_income:   64.7 ( 14.8, p=0.001)
+auto      all:   19.8 (  5.5, p=0.003) | drop_MD:   13.5 (  3.8, p=0.004) | drop_MD_NY_MA:   16.6 (  6.9, p=0.036) | plus_northeast:   19.7 (  5.6, p=0.004) | plus_city_income:   13.4 (  4.3, p=0.009)
+larceny   all:   50.6 ( 11.1, p=0.000) | drop_MD:   42.0 ( 10.6, p=0.002) | drop_MD_NY_MA:   22.3 ( 18.0, p=0.241) | plus_northeast:   51.0 ( 11.4, p=0.001) | plus_city_income:   42.1 ( 11.6, p=0.004)
+burglary  all:    9.8 (  2.6, p=0.002) | drop_MD:    9.4 (  2.9, p=0.006) | drop_MD_NY_MA:   10.3 (  5.3, p=0.080) | plus_northeast:    9.8 (  2.7, p=0.003) | plus_city_income:    9.2 (  2.8, p=0.008)
+cor(handle per adult, mean city income in sample) = -0.16 

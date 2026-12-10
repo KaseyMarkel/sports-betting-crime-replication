@@ -1,0 +1,34 @@
+Long panel: 203 cities ( 75 treated ), 2005 - 2024 
+
+A. Differential linear pre-trend (treated minus control, per quarter), pre-launch observations only
+  cr_property_crime  from 2005:  0.67/qtr (SE 1.49, p=0.656)
+  cr_property_crime  from 2014:  2.04/qtr (SE 1.96, p=0.310)
+  cr_auto_theft      from 2005: -0.21/qtr (SE 0.26, p=0.421)
+  cr_auto_theft      from 2014:  0.24/qtr (SE 0.38, p=0.535)
+  cr_larceny         from 2005:  0.73/qtr (SE 1.03, p=0.487)
+  cr_larceny         from 2014:  1.43/qtr (SE 1.43, p=0.329)
+  cr_burglary        from 2005:  0.15/qtr (SE 0.40, p=0.707)
+  cr_burglary        from 2014:  0.37/qtr (SE 0.45, p=0.413)
+
+B. Event study, years relative to launch (ref = year -1)
+  cr_property_crime  -14:-18 -13:-47 -12:-45 -11:-47 -10:-50 -9:-49 -8:-33 -7:-41 -6:-24 -5:-19 -4:-15 -3:-8 -2:17 +0:31 +1:50 +2:64 +3:57
+  cr_auto_theft      -14:10 -13:0 -12:2 -11:1 -10:0 -9:-1 -8:-4 -7:-5 -6:-6 -5:-5 -4:-3 -3:-3 -2:-1 +0:8 +1:16 +2:18 +3:4
+  cr_larceny         -14:-25 -13:-41 -12:-40 -11:-44 -10:-53 -9:-44 -8:-27 -7:-29 -6:-17 -5:-13 -4:-11 -3:-7 -2:12 +0:18 +1:28 +2:33 +3:32
+  cr_burglary        -14:-3 -13:-6 -12:-7 -11:-4 -10:3 -9:-4 -8:-2 -7:-6 -6:-2 -5:-0 -4:-0 -3:3 -2:6 +0:5 +1:6 +2:12 +3:21
+
+C. Imputation ATT over 0..+15 quarters [state-block bootstrap SE]
+  cr_property_crime  pre-period from 2005: parallel trends   75.8 [ 61.9] | linear trend   51.0 [ 41.0]
+  cr_property_crime  pre-period from 2014: parallel trends   62.2 [ 37.8] | linear trend   21.3 [ 28.9]
+  cr_auto_theft      pre-period from 2005: parallel trends   11.9 [ 11.4] | linear trend   19.7 [  9.0]
+  cr_auto_theft      pre-period from 2014: parallel trends   14.7 [  7.9] | linear trend   10.0 [  7.6]
+  cr_larceny         pre-period from 2005: parallel trends   51.5 [ 47.3] | linear trend   24.6 [ 22.6]
+  cr_larceny         pre-period from 2014: parallel trends   36.8 [ 26.3] | linear trend    8.2 [ 19.6]
+  cr_burglary        pre-period from 2005: parallel trends   12.4 [ 12.9] | linear trend    6.8 [ 12.2]
+  cr_burglary        pre-period from 2014: parallel trends   10.6 [  7.6] | linear trend    3.1 [  5.8]
+
+D. Placebo launches: paper's design (TWFE, -5..+15 window, 4 pre-quarters) applied at fake dates, real cohort
+   structure shifted back in time; data end before the earliest real launch (2018Q4), so no real betting is included
+  cr_property_crime  25 placebo dates (first fake launch 2008-2014): mean   11.3, SD   8.2, share p<0.05: 0.00, share |b| >= paper's 73.9: 0.00
+  cr_auto_theft      25 placebo dates (first fake launch 2008-2014): mean   -2.4, SD   2.4, share p<0.05: 0.00, share |b| >= paper's 23.8: 0.00
+  cr_larceny         25 placebo dates (first fake launch 2008-2014): mean   12.1, SD   8.7, share p<0.05: 0.00, share |b| >= paper's 42.5: 0.00
+  cr_burglary        25 placebo dates (first fake launch 2008-2014): mean    1.6, SD   4.4, share p<0.05: 0.00, share |b| >= paper's 7.6: 0.08

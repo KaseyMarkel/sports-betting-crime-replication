@@ -1,0 +1,27 @@
+Single agencies in file: 719  months: 201701 - 202609 
+Check property_total == burglary+theft+motor where all present: 1 
+Agencies passing completeness (2018-2025 >=9 months/yr, 2026 all 9): 587 of 719 
+Agencies passing 2018-2025 rule only: 702 
+Agencies passing 2018-2024 rule (for through-2024 analyses): 706 
+Authors' panel3a agencies found in new file: 214 of 215 ; of those passing new completeness rule: 189 
+Launch quarters disagreeing with the authors' panel: 0 
+
+Consistency with authors' panel3a, 2018-2024 quarters:
+                                        measure     n   cor median_abs_diff median_abs_pct
+                                         <char> <num> <num>           <num>          <num>
+1:                               property count  5990 1.000             0.0         0.0000
+2:                             auto theft count  5990 1.000             0.0         0.0000
+3:                                larceny count  5990 1.000             0.0         0.0000
+4:                               burglary count  5990 1.000             0.0         0.0000
+5: property rate (their census pop vs file pop)  5990 0.964            20.5         0.0360
+6:                  population (census vs file)  5990 0.988          4280.0         0.0362
+Agencies whose quarterly property counts differ from the authors' by >10% (median over quarters): 0 
+
+Panel saved: 24732 agency-quarters, 713 agencies, 46 states. Complete agencies: 582 
+                          group agencies
+                         <char>    <int>
+1:                never treated      282
+2:                  2021Q3-2024      123
+3: 2019Q1-2021Q1 (paper cohort)      154
+4:              Missouri 2025Q4       14
+5:                launched 2018        9

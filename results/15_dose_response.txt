@@ -1,0 +1,50 @@
+States with handle data: CT IA IL IN MA MD MI MO NC NH NY OH PA RI TN VA WV 
+Sample: 594 cities, 16 legalizing states with handle, 18 never-legalized states
+Online handle per adult per quarter after launch: median $196, IQR $141-$259, max $474
+property  (baseline  550) A:  16.68 ( 7.02, p=0.023) | B: treat   -9.3 ( 19.1) + dose  19.83 (11.12, p=0.084) | C post-only vs never:   9.19 (13.14, p=0.489) | within state-year (+ quarter FE): -15.30 ( 6.36, p=0.029)
+auto      (baseline   56) A:   5.76 ( 1.52, p=0.001) | B: treat    0.9 (  5.4) + dose   5.46 ( 2.39, p=0.029) | C post-only vs never:   4.30 ( 2.87, p=0.143) | within state-year (+ quarter FE):  -0.09 ( 1.42, p=0.949)
+larceny   (baseline  407) A:   9.89 ( 5.49, p=0.081) | B: treat   -5.8 ( 11.6) + dose  11.86 ( 7.83, p=0.139) | C post-only vs never:   3.60 ( 8.67, p=0.681) | within state-year (+ quarter FE): -13.79 ( 4.99, p=0.014)
+burglary  (baseline   88) A:   1.03 ( 1.64, p=0.533) | B: treat   -4.4 (  4.5) + dose   2.52 ( 2.63, p=0.345) | C post-only vs never:   1.29 ( 3.09, p=0.679) | within state-year (+ quarter FE):  -1.41 ( 1.29, p=0.291)
+Units: crimes per 100k per quarter, per $100 of online handle per adult per quarter.
+
+D. State-by-state effect vs mean online handle per adult per quarter (post-launch, within window)
+  property  16 states: precision-weighted slope  64.30 (SE 13.95, p=0.000) | unweighted  80.27 (16.10, p=0.000) | unweighted + launch date  82.48 (19.24, p=0.001) | Spearman 0.70; corr(handle, launch date) 0.50
+  auto      16 states: precision-weighted slope  12.80 (SE  3.81, p=0.005) | unweighted  19.81 ( 5.49, p=0.003) | unweighted + launch date  20.73 ( 6.55, p=0.007) | Spearman 0.77; corr(handle, launch date) 0.50
+  larceny   16 states: precision-weighted slope  43.97 (SE 10.67, p=0.001) | unweighted  50.65 (11.15, p=0.000) | unweighted + launch date  54.27 (13.20, p=0.001) | Spearman 0.58; corr(handle, launch date) 0.50
+  burglary  16 states: precision-weighted slope   8.81 (SE  2.27, p=0.002) | unweighted   9.82 ( 2.62, p=0.002) | unweighted + launch date   7.48 ( 2.85, p=0.021) | Spearman 0.75; corr(handle, launch date) 0.50
+     state  outcome     b    se   hpa n_cities
+    <char>   <char> <num> <num> <num>    <int>
+ 1:     NY     auto  23.1   6.6   331       11
+ 2:     MA     auto  16.5   1.8   302       28
+ 3:     MD     auto  68.9   7.5   284        8
+ 4:     OH     auto  19.6   5.0   237       24
+ 5:     IL     auto   6.5   2.8   205       18
+ 6:     NC     auto  18.4   2.0   189       30
+ 7:     VA     auto   3.4   2.1   188       22
+ 8:     TN     auto   7.5   5.8   166       19
+ 9:     MO     auto -21.0   5.1   155       16
+10:     CT     auto   5.9   3.4   150       19
+11:     IN     auto -17.7   3.2   143       18
+12:     MI     auto  12.7   2.3   143       34
+13:     IA     auto  -3.0   3.2   138       11
+14:     PA     auto  -4.7   2.3   115       17
+15:     NH     auto -12.4   2.7   110        2
+16:     RI     auto  -5.5   2.9    60        4
+17:     NY property 122.5  13.9   331       11
+18:     MA property  91.3   6.0   302       28
+19:     MD property 198.3  16.0   284        8
+20:     OH property  27.7  12.8   237       24
+21:     IL property  -6.0  10.2   205       18
+22:     NC property  39.5   7.4   189       30
+23:     VA property  58.7  10.0   188       22
+24:     TN property -28.8  13.0   166       19
+25:     MO property -49.7  13.4   155       16
+26:     CT property -26.5  11.8   150       19
+27:     IN property -84.6  14.7   143       18
+28:     MI property  44.5   7.7   143       34
+29:     IA property -45.4  21.7   138       11
+30:     PA property  -7.0  11.5   115       17
+31:     NH property -28.4  21.9   110        2
+32:     RI property -47.7  13.6    60        4
+     state  outcome     b    se   hpa n_cities
+    <char>   <char> <num> <num> <num>    <int>

@@ -357,3 +357,127 @@ ax.text(0.02, 0.03, "← decrease", color=ORANGE, transform=ax.transAxes, ha="le
 fig.savefig(OUT / "fig12_unreported_tests.png")
 plt.close(fig)
 print("multiple-testing figures written")
+
+
+# ================================================================ Round 2: new data and tests
+def forest(axes, rows, outcomes, xlabel=Y_UNIT):
+    ys = -np.arange(len(rows), dtype=float)
+    for ax, (o, name) in zip(axes, outcomes.items()):
+        for y, (lab, v, c) in zip(ys, rows):
+            if o not in v or v[o] is None:
+                continue
+            b, se = v[o]
+            ax.plot([b - 1.96 * se, b + 1.96 * se], [y, y], color=c, lw=2, solid_capstyle="round")
+            ax.plot(b, y, "o", color=c, ms=8, mec="white", mew=1.5, zorder=3)
+        zero(ax, "x"); ax.set_title(name); ax.grid(axis="y", visible=False); ax.set_xlabel(xlabel)
+    axes[0].set_yticks(ys); axes[0].set_yticklabels([r[0] for r in rows], color=INK)
+    for ax in axes[1:]: ax.tick_params(axis="y", length=0)
+
+
+# ---------------------------------------------------------------- Fig 13: updated Crime Index (746 agencies, to 2026Q3)
+if (R / "ci2026_estimates.csv").exists():
+    ci = pd.read_csv(R / "ci2026_estimates.csv")
+    O4 = {"property": "Property crime", "auto": "Auto theft", "larceny": "Larceny", "burglary": "Burglary"}
+    def get(test, sample):
+        x = ci[(ci.test == test) & (ci["sample"] == sample)]
+        return {r.outcome: (r.estimate, r.se) for r in x.itertuples()}
+    rows = [("Paper's cities, to 2024 (as published)", get("a_paper_spec", "(i-0) authors' cities, their pop"), BLUE),
+            ("Same launch window (12 states), all 516 complete cities, to 2024", get("a_paper_spec", "(ii) all complete cities, to 2024"), ORANGE),
+            ("Same, data to 2026Q3, window to +22 qtrs", get("a_paper_spec", "(iii) all complete, to 2026Q3, +22"), ORANGE),
+            ("15 later-legalizing states (Sun–Abraham, 0–15 qtrs)", get("b_late_sunab", "late legalizers, strict completeness - ATT 0..15"), ORANGE),
+            ("All 28 legalizing states (Sun–Abraham, 0–15 qtrs)", get("d_all_sunab", "all cohorts, strict completeness - ATT 0..15"), ORANGE)]
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.6), sharey=True)
+    forest(axes, rows, O4)
+    fig.savefig(OUT / "fig13_updated_crime_index.png"); plt.close(fig)
+
+# ---------------------------------------------------------------- Fig 14: 2005-2024 event study
+if (R / "long_eventstudy_yearly.csv").exists():
+    le = pd.read_csv(R / "long_eventstudy_yearly.csv")
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.6), gridspec_kw={"wspace": 0.3})
+    for ax, (o, name) in zip(axes, OUTCOMES.items()):
+        d = le[le.outcome == o].rename(columns={"year": "k"})
+        ax.axvspan(-1.5, -0.5, color="#f3f3f3", lw=0, zorder=0)
+        es_panel(ax, d, BLUE, ms=5)
+        zero(ax); ax.axvline(-0.5, color=INK2, lw=0.8)
+        ax.set_title(name); ax.set_xlabel("Years since launch (−14 ≈ 2005)")
+    axes[0].set_ylabel(Y_UNIT)
+    fig.savefig(OUT / "fig14_long_event_study_2005.png"); plt.close(fig)
+
+# ---------------------------------------------------------------- Fig 15: placebo launch dates 2008-2014
+if (R / "placebo_dates.csv").exists():
+    pl = pd.read_csv(R / "placebo_dates.csv")
+    real_b = {"cr_property_crime": 73.9, "cr_auto_theft": 23.8, "cr_larceny": 42.5, "cr_burglary": 7.58}
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.2), gridspec_kw={"wspace": 0.3})
+    for ax, (o, name) in zip(axes, OUTCOMES.items()):
+        x = pl[pl.outcome == o]
+        ax.scatter(x.fake_first.map(lambda t: 2005 + (t - 1) / 4), x.b, s=30, color=GRAY, edgecolor="white", lw=0.8, zorder=3)
+        ax.axhline(real_b[o], color=BLUE, lw=2)
+        ax.text(0.02, real_b[o], "paper's estimate", transform=ax.get_yaxis_transform(), va="bottom", fontsize=8, color=INK)
+        zero(ax); ax.set_title(name); ax.set_xlabel("First fake launch date")
+        lo = min(x.b.min(), 0); ax.set_ylim(lo - 0.15 * (real_b[o] - lo), real_b[o] * 1.25)
+    axes[0].set_ylabel("Estimate at fake date\n" + Y_UNIT)
+    fig.savefig(OUT / "fig15_placebo_dates.png"); plt.close(fig)
+
+# ---------------------------------------------------------------- Fig 16: event time vs calendar time
+if (R / "timing_gap_by_group.csv").exists():
+    tg = pd.read_csv(R / "timing_gap_by_group.csv")
+    groups = ["2019 (PA RI IN NH OR)", "2020 (CO IL TN)", "2021Q1 (MI VA)", "2021Q3-22 (AZ WY CT AR NY)", "2023-24 (MA OH KY NC)"]
+    fig, axes = plt.subplots(len(groups), 2, figsize=(11, 10), sharex=True, gridspec_kw={"hspace": 0.35})
+    for j, (o, name) in enumerate([("gap_cr_property_crime", "Property crime"), ("gap_cr_auto_theft", "Auto theft")]):
+        for i, g in enumerate(groups):
+            ax = axes[i, j]; s = tg[tg.grp == g].sort_values("running_quarter")
+            t = 2018 + (s.running_quarter - 1) / 4
+            sm = s[o].rolling(4, center=True, min_periods=2).mean()
+            ax.plot(t, s[o], color=BLUE, lw=0.8, alpha=0.35); ax.plot(t, sm, color=BLUE, lw=2)
+            l0, l1 = s.launch.iloc[0], s.last_launch.iloc[0]
+            ax.axvspan(2018 + (l0 - 1) / 4, 2018 + (l1 - 1) / 4 + 0.05, color=ORANGE, alpha=0.25, lw=0)
+            ax.axvline(2018 + (l0 - 1) / 4, color=ORANGE, lw=1.5)
+            zero(ax)
+            if j == 0: ax.set_ylabel(g.replace(" (", "\n("), fontsize=8, color=INK)
+            if i == 0: ax.set_title(name)
+    for ax in axes[-1]: ax.set_xlabel("Calendar year")
+    fig.text(0.5, 0.005, "Blue: legalizing group minus never-legalized states (crimes per 100k per quarter, 2018 = 0). Orange: the group's launch quarter(s).",
+             ha="center", fontsize=8, color=INK2)
+    fig.savefig(OUT / "fig16_launch_vs_calendar.png"); plt.close(fig)
+
+# ---------------------------------------------------------------- Fig 17: synthetic DiD
+if (R / "synthdid_by_cohort.csv").exists():
+    sd = pd.read_csv(R / "synthdid_by_cohort.csv"); sp = pd.read_csv(R / "synthdid_pooled.csv")
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.6), sharey=True)
+    cohorts = sorted(sd.cohort_t.unique())
+    lab = [f"{int(r.cohort_year)}Q{int(r.cohort_q)} cohort ({int(r.N1)} cities)" for r in sd.drop_duplicates("cohort_t").sort_values("cohort_t").itertuples()]
+    for ax, (o, name) in zip(axes, OUTCOMES.items()):
+        x = sd[sd.outcome == o].sort_values("cohort_t"); p = sp[sp.outcome == o].iloc[0]
+        for i, r in enumerate(x.itertuples()):
+            ax.plot([r.sdid - 1.96 * r.sdid_se, r.sdid + 1.96 * r.sdid_se], [-i, -i], color=GRAY, lw=2, solid_capstyle="round")
+            ax.plot(r.sdid, -i, "o", color=GRAY, ms=7, mec="white", mew=1.2, zorder=3)
+            ax.plot(r.did, -i, "|", color=INK2, ms=10, mew=1.5, zorder=4)
+        y = -len(x) - 0.6
+        ax.plot([p.sdid - 1.96 * p.sdid_se, p.sdid + 1.96 * p.sdid_se], [y, y], color=ORANGE, lw=2, solid_capstyle="round")
+        ax.plot(p.sdid, y, "o", color=ORANGE, ms=8, mec="white", mew=1.5, zorder=3)
+        ax.plot(p.did, y, "|", color=INK2, ms=12, mew=1.5, zorder=4)
+        zero(ax, "x"); ax.set_title(name); ax.grid(axis="y", visible=False); ax.set_xlabel(Y_UNIT)
+        if ax is axes[0]:
+            ax.set_yticks(list(-np.arange(len(x))) + [y]); ax.set_yticklabels(lab + ["Pooled (weighted)"], color=INK)
+    axes[-1].text(1.0, -0.2, "dot: synthetic DiD (95% CI)   |: plain DiD on the same balanced sample", transform=axes[-1].transAxes, ha="right", fontsize=8, color=INK2)
+    fig.savefig(OUT / "fig17_synthetic_did.png"); plt.close(fig)
+
+# ---------------------------------------------------------------- Fig 18: dose-response across states
+if (R / "dose_by_state.csv").exists():
+    ds = pd.read_csv(R / "dose_by_state.csv")
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.8), gridspec_kw={"wspace": 0.3})
+    for ax, o, name in zip(axes, ["property", "auto", "larceny", "burglary"], ["Property crime", "Auto theft", "Larceny", "Burglary"]):
+        x = ds[ds.outcome == o]
+        for r in x.itertuples():
+            c = BLUE if r.paper_cohort else ORANGE
+            ax.plot([r.hpa, r.hpa], [r.b - 1.96 * r.se, r.b + 1.96 * r.se], color=c, lw=1, alpha=0.4)
+            ax.plot(r.hpa, r.b, "o", color=c, ms=7, mec="white", mew=1.2, zorder=3)
+            ax.text(r.hpa + 4, r.b, r.state, fontsize=7, color=INK2, va="center")
+        k = np.polyfit(x.hpa, x.b, 1); xx = np.array([0, x.hpa.max() * 1.05])
+        ax.plot(xx, np.polyval(k, xx), color=GRAY, lw=1.5, ls="--")
+        zero(ax); ax.set_title(name); ax.set_xlabel("Online bets per adult per quarter ($)")
+    axes[0].set_ylabel("State's effect vs never-legalized\n" + Y_UNIT)
+    axes[0].legend(handles=[Line2D([], [], marker="o", color=c, ls="", ms=7, label=l) for l, c in [("Paper's treated states", BLUE), ("Later legalizers", ORANGE)]],
+                   loc="upper left", fontsize=8, frameon=False, handletextpad=0.2)
+    fig.savefig(OUT / "fig18_dose_response.png"); plt.close(fig)
+print("round-2 figures written")

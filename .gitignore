@@ -4,3 +4,5 @@ output/
 *.rds
 .Rhistory
 .DS_Store
+data_ext/
+letter_to_authors_DRAFT.md

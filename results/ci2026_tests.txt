@@ -1,0 +1,91 @@
+a. Paper's specification (TWFE, cohorts 2019Q1-2021Q1 vs never-treated, state-clustered)
+  (i-0) authors' cities, their pop   property      74.4 ( 23.2) p=0.004  cities=214 treated cities=78 states=10
+  (i-0) authors' cities, their pop   auto          23.7 ( 10.4) p=0.033  cities=214 treated cities=78 states=10
+  (i-0) authors' cities, their pop   larceny       42.5 ( 13.4) p=0.004  cities=214 treated cities=78 states=10
+  (i-0) authors' cities, their pop   burglary       8.3 (  4.1) p=0.053  cities=214 treated cities=78 states=10
+  (i) authors' 215 cities, to 2024   property      68.8 ( 23.4) p=0.007  cities=214 treated cities=78 states=10
+  (i) authors' 215 cities, to 2024   auto          23.2 ( 10.3) p=0.033  cities=214 treated cities=78 states=10
+  (i) authors' 215 cities, to 2024   larceny       38.5 ( 13.0) p=0.007  cities=214 treated cities=78 states=10
+  (i) authors' 215 cities, to 2024   burglary       7.1 (  4.2) p=0.102  cities=214 treated cities=78 states=10
+  (ii) all complete cities, to 2024  property      22.3 ( 20.4) p=0.284  cities=516 treated cities=184 states=12
+  (ii) all complete cities, to 2024  auto           8.8 (  6.4) p=0.177  cities=516 treated cities=184 states=12
+  (ii) all complete cities, to 2024  larceny       10.6 ( 12.5) p=0.400  cities=516 treated cities=184 states=12
+  (ii) all complete cities, to 2024  burglary       2.8 (  3.7) p=0.458  cities=516 treated cities=184 states=12
+  (iii) all complete, to 2026Q3, +22 property      27.4 ( 18.4) p=0.148  cities=450 treated cities=154 states=12
+  (iii) all complete, to 2026Q3, +22 auto           8.6 (  4.3) p=0.055  cities=450 treated cities=154 states=12
+  (iii) all complete, to 2026Q3, +22 larceny       14.5 ( 13.2) p=0.282  cities=450 treated cities=154 states=12
+  (iii) all complete, to 2026Q3, +22 burglary       4.3 (  3.5) p=0.234  cities=450 treated cities=154 states=12
+  (iii-b) looser completeness, +22   property      25.6 ( 20.7) p=0.225  cities=513 treated cities=184 states=12
+  (iii-b) looser completeness, +22   auto           8.3 (  5.0) p=0.107  cities=513 treated cities=184 states=12
+  (iii-b) looser completeness, +22   larceny       13.4 ( 13.9) p=0.340  cities=513 treated cities=184 states=12
+  (iii-b) looser completeness, +22   burglary       3.9 (  4.0) p=0.339  cities=513 treated cities=184 states=12
+
+b. Later legalizers (online launch 2021Q3 or later) vs never-treated, Sun-Abraham
+  Quarters observed from launch quarter through 2026Q3, by state:
+        st launch_running_quarter post_quarters_in_data cities
+    <char>                  <int>                 <int>  <int>
+ 1:     AZ                     15                    21     14
+ 2:     WY                     15                    21      1
+ 3:     CT                     16                    20     14
+ 4:     AR                     17                    19      4
+ 5:     LA                     17                    19      7
+ 6:     NY                     17                    19      9
+ 7:     KS                     19                    17      2
+ 8:     MD                     20                    16      8
+ 9:     MA                     21                    15     16
+10:     OH                     21                    15     14
+11:     FL                     24                    12      3
+12:     KY                     24                    12      4
+13:     NC                     25                    11     26
+14:     VT                     25                    11      1
+15:     MO                     32                     4     14
+  late legalizers, strict completeness - ATT all post property      -0.6 ( 11.6) p=0.961  cities=419 treated cities=137 states=15
+  late legalizers, strict completeness - ATT 0..15 property       4.2 ( 11.2) p=0.712  cities=419 treated cities=137 states=15
+  late legalizers, strict completeness - ATT all post auto           8.8 (  4.0) p=0.037  cities=419 treated cities=137 states=15
+  late legalizers, strict completeness - ATT 0..15 auto           8.7 (  4.0) p=0.036  cities=419 treated cities=137 states=15
+  late legalizers, strict completeness - ATT all post larceny       -8.4 (  9.3) p=0.371  cities=419 treated cities=137 states=15
+  late legalizers, strict completeness - ATT 0..15 larceny       -4.0 (  8.8) p=0.651  cities=419 treated cities=137 states=15
+  late legalizers, strict completeness - ATT all post burglary      -0.9 (  1.8) p=0.603  cities=419 treated cities=137 states=15
+  late legalizers, strict completeness - ATT 0..15 burglary      -0.5 (  1.5) p=0.734  cities=419 treated cities=137 states=15
+  late legalizers, looser completeness - ATT all post property       6.7 ( 12.3) p=0.590  cities=500 treated cities=187 states=15
+  late legalizers, looser completeness - ATT 0..15 property      10.5 ( 11.7) p=0.374  cities=500 treated cities=187 states=15
+  late legalizers, looser completeness - ATT all post auto           9.9 (  4.5) p=0.035  cities=500 treated cities=187 states=15
+  late legalizers, looser completeness - ATT 0..15 auto           9.7 (  4.6) p=0.041  cities=500 treated cities=187 states=15
+  late legalizers, looser completeness - ATT all post larceny       -1.6 (  8.7) p=0.854  cities=500 treated cities=187 states=15
+  late legalizers, looser completeness - ATT 0..15 larceny        1.8 (  8.1) p=0.826  cities=500 treated cities=187 states=15
+  late legalizers, looser completeness - ATT all post burglary      -1.6 (  2.1) p=0.457  cities=500 treated cities=187 states=15
+  late legalizers, looser completeness - ATT 0..15 burglary      -1.0 (  1.9) p=0.613  cities=500 treated cities=187 states=15
+  late legalizers, naive TWFE        property      26.3 ( 19.5) p=0.187  cities=419 treated cities=137 states=15
+  late legalizers, naive TWFE        auto          12.6 (  5.8) p=0.037  cities=419 treated cities=137 states=15
+  late legalizers, naive TWFE        larceny       14.1 ( 14.8) p=0.347  cities=419 treated cities=137 states=15
+  late legalizers, naive TWFE        burglary      -0.5 (  3.8) p=0.902  cities=419 treated cities=137 states=15
+
+c. Missouri (online Dec 2025 = 2025Q4) vs never-treated; 4 post quarters (2025Q4-2026Q3). Weak test.
+  Missouri vs never-treated (clustered p) property     -94.4 (  7.2) p=0.000  cities=296 treated cities=14 states=1
+  Missouri, placebo-state p (13 states) property     -94.4 ( 48.2) p=0.077  cities=296 treated cities=14 states=1
+  Missouri vs never-treated (clustered p) auto         -27.1 (  4.2) p=0.000  cities=296 treated cities=14 states=1
+  Missouri, placebo-state p (13 states) auto         -27.1 ( 13.6) p=0.077  cities=296 treated cities=14 states=1
+  Missouri vs never-treated (clustered p) larceny      -72.1 (  7.7) p=0.000  cities=296 treated cities=14 states=1
+  Missouri, placebo-state p (13 states) larceny      -72.1 ( 31.4) p=0.077  cities=296 treated cities=14 states=1
+  Missouri vs never-treated (clustered p) burglary       4.7 (  3.3) p=0.179  cities=296 treated cities=14 states=1
+  Missouri, placebo-state p (13 states) burglary       4.7 ( 10.7) p=0.692  cities=296 treated cities=14 states=1
+
+d. All cohorts pooled vs never-treated, Sun-Abraham
+  all cohorts, strict completeness - ATT all post property      19.9 (  8.9) p=0.031  cities=582 treated cities=300 states=28
+  all cohorts, strict completeness - ATT 0..15 property      13.9 (  9.3) p=0.143  cities=582 treated cities=300 states=28
+  all cohorts, strict completeness - ATT all post auto           8.5 (  1.9) p=0.000  cities=582 treated cities=300 states=28
+  all cohorts, strict completeness - ATT 0..15 auto           9.0 (  2.8) p=0.003  cities=582 treated cities=300 states=28
+  all cohorts, strict completeness - ATT all post larceny        9.5 (  6.9) p=0.173  cities=582 treated cities=300 states=28
+  all cohorts, strict completeness - ATT 0..15 larceny        3.9 (  6.2) p=0.530  cities=582 treated cities=300 states=28
+  all cohorts, strict completeness - ATT all post burglary       1.9 (  1.9) p=0.324  cities=582 treated cities=300 states=28
+  all cohorts, strict completeness - ATT 0..15 burglary       0.9 (  1.6) p=0.560  cities=582 treated cities=300 states=28
+  paper cohorts only, to 2026Q3 - ATT all post property      29.1 ( 10.9) p=0.012  cities=436 treated cities=154 states=12
+  paper cohorts only, to 2026Q3 - ATT 0..15 property      25.0 ( 13.4) p=0.073  cities=436 treated cities=154 states=12
+  paper cohorts only, to 2026Q3 - ATT all post auto           9.2 (  2.3) p=0.000  cities=436 treated cities=154 states=12
+  paper cohorts only, to 2026Q3 - ATT 0..15 auto          10.6 (  4.8) p=0.036  cities=436 treated cities=154 states=12
+  paper cohorts only, to 2026Q3 - ATT all post larceny       16.4 (  7.4) p=0.035  cities=436 treated cities=154 states=12
+  paper cohorts only, to 2026Q3 - ATT 0..15 larceny       11.7 (  7.4) p=0.127  cities=436 treated cities=154 states=12
+  paper cohorts only, to 2026Q3 - ATT all post burglary       3.6 (  2.7) p=0.197  cities=436 treated cities=154 states=12
+  paper cohorts only, to 2026Q3 - ATT 0..15 burglary       2.7 (  2.7) p=0.332  cities=436 treated cities=154 states=12
+
+Saved results/ci2026_estimates.csv ( 64 rows) and results/ci2026_eventstudy.csv

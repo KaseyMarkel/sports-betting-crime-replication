@@ -1,0 +1,65 @@
+test,sample,outcome,estimate,se,p,n_cities,n_treated_cities,n_treated_states
+a_paper_spec,"(i-0) authors' cities, their pop",property,74.412591591928,23.1983072513324,0.00390637058359352,214,78,10
+a_paper_spec,"(i-0) authors' cities, their pop",auto,23.6626566247391,10.4333904853822,0.0330347332659623,214,78,10
+a_paper_spec,"(i-0) authors' cities, their pop",larceny,42.4860437199658,13.4382998550165,0.00436075781290906,214,78,10
+a_paper_spec,"(i-0) authors' cities, their pop",burglary,8.26389124722316,4.05303911566888,0.0531100369315815,214,78,10
+a_paper_spec,"(i) authors' 215 cities, to 2024",property,68.8302645865618,23.4040124019345,0.00733739690337727,214,78,10
+a_paper_spec,"(i) authors' 215 cities, to 2024",auto,23.2070003701898,10.2589391447892,0.0334467581001375,214,78,10
+a_paper_spec,"(i) authors' 215 cities, to 2024",larceny,38.5315527298121,12.9790858769023,0.00687613342204506,214,78,10
+a_paper_spec,"(i) authors' 215 cities, to 2024",burglary,7.09171148655962,4.16852890800946,0.102378427296796,214,78,10
+a_paper_spec,"(ii) all complete cities, to 2024",property,22.2562010051029,20.3870868824401,0.283663325311374,516,184,12
+a_paper_spec,"(ii) all complete cities, to 2024",auto,8.82682579257408,6.37982421891686,0.176704760645104,516,184,12
+a_paper_spec,"(ii) all complete cities, to 2024",larceny,10.6424574505902,12.4683617035985,0.400114686072691,516,184,12
+a_paper_spec,"(ii) all complete cities, to 2024",burglary,2.78691776193865,3.7040528206043,0.457675780449599,516,184,12
+a_paper_spec,"(iii) all complete, to 2026Q3, +22",property,27.4352350882428,18.4256768409793,0.147673969406316,450,154,12
+a_paper_spec,"(iii) all complete, to 2026Q3, +22",auto,8.60633668908636,4.30344437097968,0.0552998727183679,450,154,12
+a_paper_spec,"(iii) all complete, to 2026Q3, +22",larceny,14.5237364785626,13.2458123632713,0.282211049621814,450,154,12
+a_paper_spec,"(iii) all complete, to 2026Q3, +22",burglary,4.30516192059382,3.54140853057064,0.234263673981481,450,154,12
+a_paper_spec,"(iii-b) looser completeness, +22",property,25.6107869203636,20.6591842872129,0.224703719283488,513,184,12
+a_paper_spec,"(iii-b) looser completeness, +22",auto,8.29801542226405,5.00012176690365,0.10742198799156,513,184,12
+a_paper_spec,"(iii-b) looser completeness, +22",larceny,13.4233389473775,13.8573314518966,0.340449417864491,513,184,12
+a_paper_spec,"(iii-b) looser completeness, +22",burglary,3.88943255072236,4.00527089891772,0.339274019075835,513,184,12
+b_late_sunab,"late legalizers, strict completeness - ATT all post",property,-0.574989091863463,11.5789328363715,0.960723907270466,419,137,15
+b_late_sunab,"late legalizers, strict completeness - ATT 0..15",property,4.15477891730961,11.1652162451045,0.712420691837015,419,137,15
+b_late_sunab,"late legalizers, strict completeness - ATT all post",auto,8.80150144588214,4.02760215210218,0.0368103994552129,419,137,15
+b_late_sunab,"late legalizers, strict completeness - ATT 0..15",auto,8.69798983050427,3.96606357250437,0.0361892195664178,419,137,15
+b_late_sunab,"late legalizers, strict completeness - ATT all post",larceny,-8.43953263743678,9.2993806986466,0.37135553368006,419,137,15
+b_late_sunab,"late legalizers, strict completeness - ATT 0..15",larceny,-4.01331745755603,8.78097782648932,0.650929903765488,419,137,15
+b_late_sunab,"late legalizers, strict completeness - ATT all post",burglary,-0.93695790030901,1.78106247855116,0.602709446993147,419,137,15
+b_late_sunab,"late legalizers, strict completeness - ATT 0..15",burglary,-0.529893455639488,1.54293534755289,0.733668690289728,419,137,15
+b_late_sunab,"late legalizers, looser completeness - ATT all post",property,6.67581507518989,12.2715890439456,0.590208118752726,500,187,15
+b_late_sunab,"late legalizers, looser completeness - ATT 0..15",property,10.5066193154911,11.661766520237,0.374348125565335,500,187,15
+b_late_sunab,"late legalizers, looser completeness - ATT all post",auto,9.87079981805884,4.49394483035252,0.0354199705033407,500,187,15
+b_late_sunab,"late legalizers, looser completeness - ATT 0..15",auto,9.67008625772447,4.55020014039599,0.0413864641242865,500,187,15
+b_late_sunab,"late legalizers, looser completeness - ATT all post",larceny,-1.62029243137807,8.70862144881197,0.853575180377623,500,187,15
+b_late_sunab,"late legalizers, looser completeness - ATT 0..15",larceny,1.79777636291263,8.10667194882056,0.825905988690966,500,187,15
+b_late_sunab,"late legalizers, looser completeness - ATT all post",burglary,-1.57469231148985,2.09082041418239,0.456867965369271,500,187,15
+b_late_sunab,"late legalizers, looser completeness - ATT 0..15",burglary,-0.96124330514678,1.88176441980247,0.61298327214913,500,187,15
+b_late_sunab,"late legalizers, naive TWFE",property,26.2956809386184,19.4844408108456,0.18724980774293,419,137,15
+b_late_sunab,"late legalizers, naive TWFE",auto,12.6243504589626,5.79289012799768,0.0372951591119045,419,137,15
+b_late_sunab,"late legalizers, naive TWFE",larceny,14.1391148084201,14.7948302920685,0.346872407225835,419,137,15
+b_late_sunab,"late legalizers, naive TWFE",burglary,-0.467784328764321,3.76199128507077,0.901871661296468,419,137,15
+c_missouri,Missouri vs never-treated (clustered p),property,-94.4469891465699,7.19203327622712,5.51405450201411e-10,296,14,1
+c_missouri,"Missouri, placebo-state p (13 states)",property,-94.4469891465699,48.174109438303,0.0769230769230769,296,14,1
+c_missouri,Missouri vs never-treated (clustered p),auto,-27.062590859018,4.24739558929801,9.26356180063826e-06,296,14,1
+c_missouri,"Missouri, placebo-state p (13 states)",auto,-27.062590859018,13.5594781339696,0.0769230769230769,296,14,1
+c_missouri,Missouri vs never-treated (clustered p),larceny,-72.0858270112194,7.74681216512474,7.40919595951568e-08,296,14,1
+c_missouri,"Missouri, placebo-state p (13 states)",larceny,-72.0858270112194,31.3744843299332,0.0769230769230769,296,14,1
+c_missouri,Missouri vs never-treated (clustered p),burglary,4.701428723667,3.34433610008783,0.178908795392344,296,14,1
+c_missouri,"Missouri, placebo-state p (13 states)",burglary,4.701428723667,10.7075579295997,0.692307692307692,296,14,1
+d_all_sunab,"all cohorts, strict completeness - ATT all post",property,19.8685310316037,8.90550619785863,0.0309458521790052,582,300,28
+d_all_sunab,"all cohorts, strict completeness - ATT 0..15",property,13.8728281347814,9.30739899342976,0.143388199782948,582,300,28
+d_all_sunab,"all cohorts, strict completeness - ATT all post",auto,8.46165427786348,1.90121690129096,5.9774340103641e-05,582,300,28
+d_all_sunab,"all cohorts, strict completeness - ATT 0..15",auto,9.006643770597,2.82782297356661,0.00269325004283863,582,300,28
+d_all_sunab,"all cohorts, strict completeness - ATT all post",larceny,9.52798787873586,6.8761679941673,0.172998010751475,582,300,28
+d_all_sunab,"all cohorts, strict completeness - ATT 0..15",larceny,3.92893375471077,6.20694564634877,0.530092442623316,582,300,28
+d_all_sunab,"all cohorts, strict completeness - ATT all post",burglary,1.87888887500509,1.88150758283035,0.323571154630136,582,300,28
+d_all_sunab,"all cohorts, strict completeness - ATT 0..15",burglary,0.937250609473175,1.59625077387388,0.560168484913451,582,300,28
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT all post",property,29.1484052671736,10.8708254706523,0.0123517071857081,436,154,12
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT 0..15",property,25.0033827721789,13.4187504312369,0.0733293503873204,436,154,12
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT all post",auto,9.16793160069959,2.27110677762483,0.000401522209100478,436,154,12
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT 0..15",auto,10.6118604954073,4.81653689894504,0.036295137767268,436,154,12
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT all post",larceny,16.4028974115429,7.40701362835239,0.0354225067322523,436,154,12
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT 0..15",larceny,11.6907577061538,7.42549824972876,0.127039615757487,436,154,12
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT all post",burglary,3.57757625493094,2.70666708166639,0.197336994295266,436,154,12
+d_paper_cohort_sunab,"paper cohorts only, to 2026Q3 - ATT 0..15",burglary,2.70076457061812,2.73332664822202,0.331882677389046,436,154,12

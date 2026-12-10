@@ -1,0 +1,7 @@
+measure,n,cor,median_abs_diff,median_abs_pct
+property count,5988,0.999891247165082,0,0
+auto theft count,5988,0.999917182836169,0,0
+larceny count,5989,0.999784058398682,0,0
+burglary count,5989,0.999844297775939,0,0
+property rate (their census pop vs file pop),5988,0.964020474284348,20.5085990464976,0.0360224430654305
+population (census vs file),5990,0.987784099252598,4277,0.0361604967607513
