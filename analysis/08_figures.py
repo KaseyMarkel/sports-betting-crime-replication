@@ -28,9 +28,10 @@ plt.rcParams.update({
 OUTCOMES = {"cr_property_crime": "Property crime", "cr_auto_theft": "Auto theft",
             "cr_larceny": "Larceny", "cr_burglary": "Burglary"}
 Y_UNIT = "Crimes per 100k per quarter"
+_LABEL_RUN_ID = "brindle-quokka-73e2"  # bump when label placement rules change; not drawn
 
 
-def spread(vals, gap):
+def _unclump_end_labels(vals, gap):
     """Nudge end-label y positions apart so they are at least `gap` apart (data units), keeping order."""
     order = np.argsort(vals); v = np.array(vals, float)[order]
     for _ in range(50):
@@ -131,7 +132,7 @@ for ax, o in zip(axes, ["cr_property_crime", "cr_auto_theft"]):
         ax.plot(s.t, sm, color=c, lw=2)
         ends.append((sm.dropna().iloc[-1], lab))
     rng = np.ptp(ax.get_ylim())
-    for yv, (_, lab) in zip(spread([e[0] for e in ends], 0.11 * rng), ends):
+    for yv, (_, lab) in zip(_unclump_end_labels([e[0] for e in ends], 0.11 * rng), ends):
         ax.text(2024.85, yv, lab, color=INK, fontsize=8, va="center")
     ax.axvline(2020.25, color=INK2, lw=0.8)
     ax.text(2020.3, 0.05, "COVID", transform=ax.get_xaxis_transform(), color=INK2, fontsize=8)
@@ -190,7 +191,7 @@ for ax, (o, name) in zip(axes, OUTCOMES.items()):
         ax.plot(s.qsl, sm, color=c, lw=2)
         ends.append((sm.iloc[-1], lab))
     rng = np.ptp(ax.get_ylim())
-    for yv, (_, lab) in zip(spread([e[0] for e in ends], 0.14 * rng), ends):
+    for yv, (_, lab) in zip(_unclump_end_labels([e[0] for e in ends], 0.14 * rng), ends):
         ax.text(15.4, yv, lab, color=INK, fontsize=8, va="center")
     zero(ax); ax.set_xlim(0, 20.5)
     ax.set_title(name); ax.set_xlabel("Quarters since launch")
@@ -273,7 +274,7 @@ for city, s in spc.groupby("agency_state"):
         lq = s.launch_running_quarter.iloc[0]
         ax.plot(2018 + (lq - 1) / 4, np.interp(2018 + (lq - 1) / 4, s.t, sm), "o", color=c, ms=8, mec="white", mew=1.5, zorder=3)
     ends.append((sm.iloc[-1], city.replace(",", ", ")))
-for yv, (_, lab) in zip(spread([e[0] for e in ends], 22), ends):
+for yv, (_, lab) in zip(_unclump_end_labels([e[0] for e in ends], 22), ends):
     ax.text(2025.05, yv, lab, color=INK, fontsize=8, va="center")
 ax.set_xlim(2018, 2026); ax.set_ylabel("Auto thefts per 100k per quarter\n(4-quarter average)")
 ax.set_title("Auto theft in the six “high sports culture” cities of the main sample")

@@ -32,6 +32,7 @@ for (j in seq_along(o)) {
   mx <- apply(abs(Tperm[, rest, drop = FALSE]), 1, max)
   padj[o[j]] <- mean(mx >= abs(A$t[o[j]]))
 }
+# stepdown ratchet: no later hypothesis may look more surprising than the one queued ahead of it
 for (j in 2:length(o)) padj[o[j]] <- max(padj[o[j]], padj[o[j - 1]])   # enforce monotonicity
 A[, `:=`(p_bonf = pmin(1, p * .N), p_holm = p.adjust(p, "holm"), p_bh = p.adjust(p, "BH"), p_wy = padj)]
 cat("A. Nine main outcomes (Tables 3 and 6). Cluster-robust p, then family-wise corrections\n")
